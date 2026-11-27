@@ -1454,3 +1454,306 @@ a.btn-secondary {
     width: 170px;
   }
 }
+
+/* =========================
+   13. Refonte du contenu (nov. 2026) : hero, moments, gamme, coffret
+   ========================= */
+
+/* Espace entre la navigation et le hero */
+.hero {
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+
+.hero-subtitle + .hero-subtitle {
+  margin-top: -10px;
+}
+.hero-subtitle strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Composition des 4 produits dans la carte du hero */
+.hero-gamme {
+  position: relative;
+  aspect-ratio: 1 / 0.78;
+  margin: 0 -6px 10px;
+}
+.hero-gamme::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 2%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(180, 156, 143, 0.22), transparent);
+}
+.hg {
+  position: absolute;
+  bottom: 4%;
+  height: auto;
+  filter: drop-shadow(0 14px 18px rgba(90, 64, 30, 0.16));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hg-huile { left: 3%;  width: 33%; bottom: 13%; z-index: 1; }
+.hg-lait  { left: 30%; width: 32%; bottom: 17%; z-index: 2; }
+.hg-soin  { left: 21%; width: 21%; bottom: 2%;  z-index: 3; }
+.hg-baume { right: -1%; width: 39%; bottom: 2%;  z-index: 3; }
+.hero-card:hover .hg-huile { transform: translateY(-6px) rotate(-2deg); }
+.hero-card:hover .hg-lait  { transform: translateY(-10px); }
+.hero-card:hover .hg-soin  { transform: translateY(-5px) rotate(2deg); }
+.hero-card:hover .hg-baume { transform: translateY(-4px); }
+
+/* Titres de section centrés */
+.section-header--center {
+  text-align: center;
+  align-items: center;
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 34px;
+}
+.section-header--center .section-subtitle {
+  max-width: 36rem;
+}
+
+/* Moments (problème -> solution) */
+.moments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.moment {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 22px 18px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.moment:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.09);
+}
+.moment-quote {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: var(--text);
+  font-style: italic;
+}
+.moment-answer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.moment-answer img {
+  width: 44px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.moment-answer strong {
+  display: block;
+  color: #b07f5a;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.moment-answer strong::before {
+  content: "→ ";
+}
+
+/* Cartes de la gamme */
+.gamme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.gamme-card {
+  --tint: #fbf4e6;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 8px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  scroll-margin-top: 120px;
+}
+.gamme-card--huile { --tint: #fff3c9; }
+.gamme-card--lait  { --tint: #fbf6ea; }
+.gamme-card--soin  { --tint: #fff0bf; }
+.gamme-card--baume { --tint: #e6f0f6; }
+
+.gamme-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 14px;
+  background: radial-gradient(circle closest-side at 50% 52%, var(--tint) 0, var(--tint) 62%, rgba(255, 255, 255, 0) 100%);
+}
+.gamme-visual img {
+  width: auto;
+  max-width: 100%;
+  max-height: 260px;
+  filter: drop-shadow(0 14px 16px rgba(90, 64, 30, 0.16));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gamme-card:hover .gamme-visual img {
+  transform: translateY(-6px) scale(1.03);
+}
+.gamme-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 26px 24px 24px 6px;
+}
+.gamme-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gamme-name {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.gamme-promise {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #b07f5a;
+}
+.gamme-text {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.gamme-list {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.gamme-list li {
+  position: relative;
+  padding-left: 18px;
+}
+.gamme-list li::before {
+  content: "☁";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.8rem;
+  color: #c9b29f;
+}
+
+/* Bandeau coffret */
+.coffret {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 26px;
+  padding: 26px 30px;
+  border-radius: 32px;
+  background: linear-gradient(120deg, #fbf4e6, #eef5f9);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+.coffret h3 {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin: 4px 0 6px;
+}
+.coffret p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 40rem;
+}
+.coffret .btn-primary {
+  flex-shrink: 0;
+}
+
+/* Routine en 4 étapes */
+.routine-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.routine-step strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.routine-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* FAQ sur 2 colonnes, 3 lignes */
+.faq-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .gamme-grid,
+  .moments-grid {
+    grid-template-columns: 1fr;
+  }
+  .routine-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+  .hero-visual {
+    order: 0; /* le titre émotionnel avant l'image sur mobile */
+  }
+  .gamme-card {
+    grid-template-columns: 1fr;
+  }
+  .gamme-visual img {
+    max-height: 220px;
+  }
+  .gamme-body {
+    padding: 0 22px 24px;
+  }
+  .coffret {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+  .routine-grid--4,
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .moment-quote {
+    font-size: 1.02rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hg, .gamme-visual img, .moment { transition: none; }
+  .hero-card:hover .hg,
+  .gamme-card:hover .gamme-visual img,
+  .moment:hover { transform: none; }
+}
