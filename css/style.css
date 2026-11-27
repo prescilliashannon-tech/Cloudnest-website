@@ -1443,3 +1443,14 @@ a.btn-secondary {
     justify-self: stretch;
   }
 }
+
+/* Logo (nouvelle version avec la mascotte) */
+.logo-img {
+  width: 270px;
+  height: auto;
+}
+@media (max-width: 720px) {
+  .logo-img {
+    width: 170px;
+  }
+}
