@@ -1341,7 +1341,7 @@ a.btn-secondary {
    ========================= */
 
 .nav-links {
-  gap: 14px;
+  gap: 12px;
 }
 
 .nav-links a:not(.nav-cta) {
@@ -1350,11 +1350,11 @@ a.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 118px;
+  width: 96px;
   aspect-ratio: 310 / 210;
-  padding: 16px 10px 0; /* centre le texte dans le corps du nuage */
+  padding: 13px 6px 0; /* centre le texte dans le corps du nuage */
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.76rem;
   font-weight: 500;
   line-height: 1;
   text-align: center;
@@ -1434,9 +1434,9 @@ a.btn-secondary {
     padding: 18px 14px 14px;
   }
   .nav-links a:not(.nav-cta) {
-    width: 132px;
-    padding: 18px 10px 0;
-    font-size: 0.9rem;
+    width: 112px;
+    padding: 15px 8px 0;
+    font-size: 0.82rem;
   }
   .nav-links .nav-cta {
     grid-column: 1 / -1;
