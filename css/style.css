@@ -1476,7 +1476,7 @@ a.btn-secondary {
 /* Composition des 4 produits dans la carte du hero */
 .hero-gamme {
   position: relative;
-  aspect-ratio: 1 / 0.78;
+  aspect-ratio: 1 / 0.7;
   margin: 0 -6px 10px;
 }
 .hero-gamme::before {
@@ -1496,10 +1496,10 @@ a.btn-secondary {
   filter: drop-shadow(0 14px 18px rgba(90, 64, 30, 0.16));
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.hg-huile { left: 3%;  width: 33%; bottom: 13%; z-index: 1; }
-.hg-lait  { left: 30%; width: 32%; bottom: 17%; z-index: 2; }
-.hg-soin  { left: 21%; width: 21%; bottom: 2%;  z-index: 3; }
-.hg-baume { right: -1%; width: 39%; bottom: 2%;  z-index: 3; }
+.hg-huile { left: 10%; width: 32%; bottom: 13%; z-index: 1; }
+.hg-lait  { left: 37%; width: 31%; bottom: 16%; z-index: 2; }
+.hg-soin  { left: -2%; width: 20%; bottom: 2%;  z-index: 3; }
+.hg-baume { right: -2%; width: 40%; bottom: 2%;  z-index: 3; }
 .hero-card:hover .hg-huile { transform: translateY(-6px) rotate(-2deg); }
 .hero-card:hover .hg-lait  { transform: translateY(-10px); }
 .hero-card:hover .hg-soin  { transform: translateY(-5px) rotate(2deg); }
