@@ -109,3 +109,67 @@ if (form) {
     }
   });
 }
+
+// Carrousel des soins
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const track = carousel.querySelector(".gamme-track");
+  const cards = Array.from(track.children);
+  const prev = carousel.querySelector(".carousel-btn--prev");
+  const next = carousel.querySelector(".carousel-btn--next");
+  const dotsBox = carousel.querySelector(".carousel-dots");
+  if (!track || !cards.length) return;
+
+  const names = cards.map((c) => (c.querySelector(".gamme-name") || {}).textContent || "");
+  const dots = cards.map((card, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "carousel-dot";
+    dot.setAttribute("role", "tab");
+    dot.setAttribute("aria-label", names[i]);
+    dot.addEventListener("click", () => goTo(i));
+    dotsBox.appendChild(dot);
+    return dot;
+  });
+
+  function step() {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return cards[0].getBoundingClientRect().width + gap;
+  }
+  function current() {
+    return Math.round(track.scrollLeft / step());
+  }
+  function goTo(i) {
+    const idx = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: idx * step() });
+  }
+  function update() {
+    const maxScroll = track.scrollWidth - track.clientWidth - 8;
+    const lastIdx = Math.round((track.scrollWidth - track.clientWidth) / step());
+    const idx = track.scrollLeft >= maxScroll ? lastIdx : Math.min(current(), lastIdx);
+    dots.forEach((d, i) => {
+      d.hidden = i > lastIdx; // un point par position réellement atteignable
+      d.setAttribute("aria-selected", String(i === idx));
+    });
+    dotsBox.hidden = lastIdx === 0;
+    prev.disabled = track.scrollLeft <= 8;
+    next.disabled = track.scrollLeft >= maxScroll;
+  }
+
+  prev.addEventListener("click", () => goTo(current() - 1));
+  next.addEventListener("click", () => goTo(current() + 1));
+  track.addEventListener("scroll", () => window.requestAnimationFrame(update), { passive: true });
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(current() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current() - 1); }
+  });
+  window.addEventListener("resize", update);
+
+  // Les liens "→ Soin ..." des moments font défiler le carrousel jusqu'au bon soin
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const i = cards.findIndex((c) => "#" + c.id === link.getAttribute("href"));
+    if (i === -1) return;
+    link.addEventListener("click", () => setTimeout(() => goTo(i), 350));
+  });
+
+  update();
+});

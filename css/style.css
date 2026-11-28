@@ -1757,3 +1757,164 @@ a.btn-secondary {
   .gamme-card:hover .gamme-visual img,
   .moment:hover { transform: none; }
 }
+
+/* =========================
+   14. Carrousel des 4 soins
+   ========================= */
+
+.carousel {
+  position: relative;
+}
+
+.gamme-track {
+  --gap: 22px;
+  --per-view: 3;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 10px 4px 28px;
+  margin: 0 -4px;
+  scroll-padding-inline: 4px;
+  outline: none;
+}
+.gamme-track::-webkit-scrollbar {
+  display: none;
+}
+.gamme-track:focus-visible {
+  box-shadow: inset 0 0 0 2px #b49c8f;
+  border-radius: 32px;
+}
+
+/* Cartes verticales dans le carrousel */
+.gamme-track .gamme-card {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+.gamme-track .gamme-visual {
+  height: 280px;
+  padding: 24px 20px 10px;
+  background: radial-gradient(circle closest-side at 50% 54%, var(--tint) 0, var(--tint) 60%, rgba(255, 255, 255, 0) 100%);
+}
+/* Image calibrée : jamais déformée, quelle que soit sa forme */
+.gamme-track .gamme-visual img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+.gamme-track .gamme-body {
+  flex: 1;
+  padding: 6px 24px 24px;
+}
+.gamme-track .gamme-body .btn-primary {
+  margin-top: auto;
+}
+
+/* Flèches */
+.carousel-btn {
+  position: absolute;
+  top: 140px;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #f2ded4;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--muted);
+  font-size: 1.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 3px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+.carousel-btn:hover {
+  background: #fff;
+  transform: scale(1.08);
+}
+.carousel-btn:focus-visible {
+  outline: 2px solid #b49c8f;
+  outline-offset: 2px;
+}
+.carousel-btn[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+.carousel-btn--prev { left: -22px; }
+.carousel-btn--next { right: -22px; }
+
+/* Points */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: -6px;
+}
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #e5d8cf;
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.carousel-dot[hidden],
+.carousel-dots[hidden] {
+  display: none;
+}
+.carousel-dot[aria-selected="true"] {
+  width: 26px;
+  background: #b49c8f;
+}
+.carousel-dot:focus-visible {
+  outline: 2px solid #b49c8f;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1180px) {
+  .carousel-btn--prev { left: 4px; }
+  .carousel-btn--next { right: 4px; }
+}
+@media (max-width: 900px) {
+  .gamme-track { --per-view: 2; }
+}
+@media (max-width: 720px) {
+  .gamme-track {
+    --per-view: 1;
+    --gap: 14px;
+    scroll-padding-left: 4px;
+  }
+  .gamme-track .gamme-card {
+    flex-basis: 84%;
+  }
+  .gamme-track .gamme-visual {
+    height: 240px;
+  }
+  .carousel-btn {
+    top: 110px;
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gamme-track { scroll-behavior: auto; }
+}
+
+/* Calibrage : tous les produits posés sur la même ligne, le pot un peu plus petit */
+.gamme-track .gamme-visual img {
+  object-position: center bottom;
+}
+.gamme-track .gamme-card--baume .gamme-visual img {
+  padding: 34px 22px 0;
+}
