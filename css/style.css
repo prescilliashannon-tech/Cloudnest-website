@@ -1918,3 +1918,11 @@ a.btn-secondary {
 .gamme-track .gamme-card--baume .gamme-visual img {
   padding: 34px 22px 0;
 }
+
+/* Petit nuage du badge « Dès la naissance » (nuage du logo) */
+.hero-card-badge .badge-cloud {
+  width: 22px;
+  height: auto;
+  margin: -2px 0 -1px;
+  filter: drop-shadow(0 1px 1px rgba(90, 64, 30, 0.25));
+}
