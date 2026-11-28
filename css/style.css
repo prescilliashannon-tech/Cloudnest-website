@@ -2120,3 +2120,32 @@ a.btn-secondary {
   .abo-badge { top: 4%; }
   .abo-per { text-align: left; }
 }
+
+/* =========================
+   16. Les 4 soins visibles d'un coup sur grand écran
+   ========================= */
+@media (min-width: 1100px) {
+  .gamme-track {
+    --per-view: 4;
+    --gap: 16px;
+  }
+  .gamme-track .gamme-visual {
+    height: 210px;
+    padding: 18px 14px 6px;
+  }
+  .gamme-track .gamme-body {
+    padding: 4px 18px 20px;
+    gap: 6px;
+  }
+  .gamme-track .gamme-meta { font-size: 0.66rem; letter-spacing: 0.12em; }
+  .gamme-track .gamme-name { font-size: 1.05rem; }
+  .gamme-track .gamme-promise { font-size: 0.95rem; }
+  .gamme-track .gamme-text { font-size: 0.84rem; }
+  .gamme-track .gamme-list { font-size: 0.78rem; gap: 4px; margin-bottom: 6px; }
+  .gamme-track .gamme-price { font-size: 1.2rem; margin-bottom: 8px; }
+  .gamme-track .gamme-body .btn-primary { padding: 9px 16px; font-size: 0.88rem; }
+  .gamme-track .gamme-card--baume .gamme-visual img { padding: 26px 16px 0; }
+  /* plus rien à faire défiler : on masque les flèches et les points */
+  .carousel-btn,
+  .carousel-dots { display: none; }
+}
