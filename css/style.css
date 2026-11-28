@@ -1926,3 +1926,57 @@ a.btn-secondary {
   margin: -2px 0 -1px;
   filter: drop-shadow(0 1px 1px rgba(90, 64, 30, 0.25));
 }
+
+/* Prix */
+.gamme-price {
+  margin: 2px 0 12px;
+  font-size: 1.35rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.gamme-price strong {
+  font-weight: 600;
+}
+.gamme-track .gamme-body .gamme-price {
+  margin-top: auto;
+  padding-top: 4px;
+}
+.gamme-track .gamme-body .btn-primary {
+  margin-top: 0;
+}
+
+.coffret-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+  text-align: right;
+}
+.coffret-price {
+  font-size: 1.8rem;
+  color: var(--text);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.coffret-price strong {
+  font-weight: 700;
+}
+.coffret-price s {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.coffret-saving {
+  font-size: 0.82rem;
+  color: #b07f5a;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+@media (max-width: 720px) {
+  .coffret-offer {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
