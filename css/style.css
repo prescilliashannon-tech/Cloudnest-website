@@ -2239,3 +2239,9 @@ a.btn-secondary {
   border-color: #d8e3ee;
   color: #4f6b85;
 }
+
+/* Hero : passage en gras dans un brun doux plutôt que noir */
+.hero-subtitle strong {
+  color: #9c7c66;
+  font-weight: 600;
+}
