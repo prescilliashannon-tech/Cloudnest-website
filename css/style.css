@@ -2192,3 +2192,19 @@ a.btn-secondary {
     max-width: 320px;
   }
 }
+
+/* Promesses : 5 cartes, la dernière ligne centrée */
+#engagements .grid-3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#engagements .grid-3 .card {
+  flex: 0 1 calc((100% - 2 * 18px) / 3);
+}
+@media (max-width: 900px) {
+  #engagements .grid-3 .card { flex-basis: calc((100% - 18px) / 2); }
+}
+@media (max-width: 720px) {
+  #engagements .grid-3 .card { flex-basis: 100%; }
+}
