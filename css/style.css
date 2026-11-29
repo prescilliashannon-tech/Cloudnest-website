@@ -2219,3 +2219,23 @@ a.btn-secondary {
   color: #8a9a5b;
   font-weight: 500;
 }
+
+/* Point fort distinctif sur une carte produit */
+.gamme-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1f5e8;
+  border: 1px solid #dfe7cc;
+  color: #5f6f3a;
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin: -2px 0 2px;
+}
+.gamme-card--soin .gamme-highlight {
+  background: #eef3f8;
+  border-color: #d8e3ee;
+  color: #4f6b85;
+}
