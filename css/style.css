@@ -1593,7 +1593,7 @@ a.btn-secondary {
 }
 .gamme-card--huile { --tint: #fff3c9; }
 .gamme-card--lait  { --tint: #fbf6ea; }
-.gamme-card--soin  { --tint: #fff0bf; }
+.gamme-card--soin  { --tint: #eef2f7; } /* huile transparente : halo neutre */
 .gamme-card--baume { --tint: #e6f0f6; }
 
 .gamme-visual {
