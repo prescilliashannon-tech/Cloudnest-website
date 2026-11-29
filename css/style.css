@@ -2149,3 +2149,46 @@ a.btn-secondary {
   .carousel-btn,
   .carousel-dots { display: none; }
 }
+
+/* =========================
+   17. Coffret découverte & voyage
+   ========================= */
+.coffrets {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+.coffrets .coffret {
+  margin-top: 0;
+}
+.coffret--decouverte {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  background: linear-gradient(120deg, #fbf6ea, #f6f0e6);
+}
+.coffret-img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(90, 64, 30, 0.14);
+}
+@media (max-width: 900px) {
+  .coffret--decouverte {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+  .coffret--decouverte .coffret-offer {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+@media (max-width: 720px) {
+  .coffret--decouverte {
+    grid-template-columns: 1fr;
+  }
+  .coffret-img {
+    max-width: 320px;
+  }
+}
