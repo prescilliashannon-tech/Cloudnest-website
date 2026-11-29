@@ -2208,3 +2208,14 @@ a.btn-secondary {
 @media (max-width: 720px) {
   #engagements .grid-3 .card { flex-basis: 100%; }
 }
+
+/* Ligne « % d'origine naturelle » des cartes produits */
+.gamme-nat {
+  display: block;
+  margin-top: 3px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.78rem;
+  color: #8a9a5b;
+  font-weight: 500;
+}
