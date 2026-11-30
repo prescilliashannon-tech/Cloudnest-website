@@ -68,10 +68,20 @@ function showMessage(text, isError) {
 
 // Retour après un envoi sans JavaScript (redirection depuis inscription.php)
 const params = new URLSearchParams(window.location.search);
-if (params.get("inscription") === "ok") {
-  showMessage("Merci, votre inscription est bien prise en compte. 💛");
-} else if (params.get("inscription") === "erreur") {
-  showMessage("L'inscription n'a pas pu être enregistrée. Merci de réessayer.", true);
+const retours = {
+  "envoye": ["Merci ! Un e-mail de confirmation vient de vous être envoyé. Cliquez sur le lien qu’il contient pour valider votre inscription (pensez à regarder vos spams). ☁", false],
+  "ok": ["Merci ! Un e-mail de confirmation vient de vous être envoyé. ☁", false],
+  "confirmee": ["C’est confirmé ! Vous serez prévenu·e en premier de l’ouverture de la prévente. 💛", false],
+  "lien-expire": ["Ce lien de confirmation a expiré. Inscrivez-vous à nouveau pour en recevoir un nouveau.", true],
+  "lien-invalide": ["Ce lien de confirmation n’est pas valide. Inscrivez-vous à nouveau pour en recevoir un nouveau.", true],
+  "erreur": ["L'inscription n'a pas pu être enregistrée. Merci de réessayer.", true]
+};
+const retour = retours[params.get("inscription")];
+if (retour) {
+  showMessage(retour[0], retour[1]);
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState(null, "", window.location.pathname + "#cta");
+  }
 }
 
 if (form) {
@@ -97,7 +107,7 @@ if (form) {
       const result = await response.json().catch(() => ({}));
       if (response.ok && result.ok) {
         form.reset();
-        showMessage("Merci, votre inscription est bien prise en compte. 💛");
+        showMessage(result.message || "Merci ! Un e-mail de confirmation vient de vous être envoyé. ☁");
       } else {
         showMessage(result.message || "L'inscription n'a pas pu être enregistrée. Merci de réessayer.", true);
       }

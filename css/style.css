@@ -2314,3 +2314,19 @@ a.btn-secondary {
     justify-content: center;
   }
 }
+
+/* Formulaire : bouton « Je m'inscris » sous la case de consentement */
+.cta-inline input[type="email"] {
+  width: 100%;
+}
+.cta-submit {
+  align-self: flex-start;
+  justify-content: center;
+  padding: 12px 28px;
+}
+@media (max-width: 720px) {
+  .cta-submit {
+    align-self: stretch;
+    width: 100%;
+  }
+}

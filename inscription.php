@@ -1,20 +1,24 @@
 <?php
-// Inscription à la liste d'attente Cloudnest.
-// Vérifie le reCAPTCHA, puis enregistre l'e-mail dans inscriptions/inscriptions.csv
-// (dossier protégé : il n'est pas accessible depuis le navigateur).
+// Inscription à la liste d'attente Cloudnest, avec double confirmation :
+// 1. vérifie le reCAPTCHA et le consentement ;
+// 2. enregistre l'adresse « en attente » dans inscriptions/inscriptions.csv (dossier protégé) ;
+// 3. envoie un e-mail avec un lien de confirmation (confirmation.php).
 
-$config = require __DIR__ . '/config.php';
+define('CLOUDNEST', true);
+require __DIR__ . '/lib-inscriptions.php';
 
+$config = cloudnest_config();
 $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && strpos($_SERVER['HTTP_ACCEPT'], 'application/json') !== false;
 
-function repondre(bool $ok, string $message, bool $wantsJson, int $code = 200): void
+function repondre(bool $ok, string $message, bool $wantsJson, int $code = 200, string $etat = ''): void
 {
     if ($wantsJson) {
         http_response_code($code);
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode(['ok' => $ok, 'message' => $message], JSON_UNESCAPED_UNICODE);
     } else {
-        header('Location: index.html?inscription=' . ($ok ? 'ok' : 'erreur') . '#cta', true, 303);
+        $etat = $etat !== '' ? $etat : ($ok ? 'ok' : 'erreur');
+        header('Location: index.html?inscription=' . $etat . '#cta', true, 303);
     }
     exit;
 }
@@ -35,7 +39,7 @@ if (!$consent) {
 }
 
 // Vérification reCAPTCHA (si la clé secrète est renseignée dans config.php)
-$secret = $config['recaptcha_secret'] ?? '';
+$secret = $config['recaptcha_secret'];
 if ($secret !== '') {
     $token = (string)($_POST['g-recaptcha-response'] ?? '');
     if ($token === '') {
@@ -58,43 +62,51 @@ if ($secret !== '') {
     }
 }
 
-// Enregistrement
-$dir = __DIR__ . '/inscriptions';
-if (!is_dir($dir) && !mkdir($dir, 0750, true)) {
-    repondre(false, "L'inscription n'a pas pu être enregistrée. Merci de réessayer.", $wantsJson, 500);
-}
-$file = $dir . '/inscriptions.csv';
-$isNew = !file_exists($file);
+$messageEnvoye = "Merci ! Un e-mail de confirmation vient de vous être envoyé. Cliquez sur le lien qu’il contient pour valider votre inscription (pensez à regarder vos spams). ☁";
 
-$fh = fopen($file, 'a+');
-if (!$fh || !flock($fh, LOCK_EX)) {
+[$fh, $lignes] = inscriptions_ouvrir();
+if (!$fh) {
     repondre(false, "L'inscription n'a pas pu être enregistrée. Merci de réessayer.", $wantsJson, 500);
 }
 
-// Évite les doublons
-rewind($fh);
-$deja = false;
-while (($row = fgetcsv($fh, 0, ';', '"', '')) !== false) {
-    if (isset($row[1]) && strcasecmp($row[1], $email) === 0) {
-        $deja = true;
+$index = null;
+foreach ($lignes as $i => $l) {
+    if (strcasecmp($l['email'], $email) === 0) {
+        $index = $i;
         break;
     }
 }
 
-if (!$deja) {
-    fseek($fh, 0, SEEK_END);
-    if ($isNew) {
-        fputcsv($fh, ['date', 'email', 'consentement'], ';', '"', '');
-    }
-    fputcsv($fh, [date('Y-m-d H:i:s'), $email, 'oui'], ';', '"', '');
-}
-flock($fh, LOCK_UN);
-fclose($fh);
-
-// Notification par e-mail (facultative)
-$notify = $config['notify_email'] ?? '';
-if (!$deja && $notify !== '') {
-    @mail($notify, 'Nouvelle inscription Cloudnest', "Nouvelle inscription à la liste d'attente : $email");
+// Déjà confirmée : on ne renvoie rien, même message (on ne révèle pas qui est inscrit).
+if ($index !== null && $lignes[$index]['statut'] === 'confirmé') {
+    inscriptions_fermer($fh);
+    repondre(true, $messageEnvoye, $wantsJson, 200, 'envoye');
 }
 
-repondre(true, "Merci, votre inscription est bien prise en compte. 💛", $wantsJson);
+$jeton = bin2hex(random_bytes(16));
+$maintenant = date('Y-m-d H:i:s');
+
+if ($index === null) {
+    $lignes[] = [
+        'date_inscription'  => $maintenant,
+        'email'             => $email,
+        'consentement'      => 'oui',
+        'statut'            => 'en attente',
+        'date_confirmation' => '',
+        'jeton'             => $jeton,
+        'date_jeton'        => $maintenant,
+    ];
+} else {
+    // Toujours en attente : nouveau lien (l'ancien ne marche plus).
+    $lignes[$index]['jeton'] = $jeton;
+    $lignes[$index]['date_jeton'] = $maintenant;
+}
+
+inscriptions_enregistrer($fh, $lignes);
+inscriptions_fermer($fh);
+
+if (!envoyer_email_confirmation($config, $email, $jeton)) {
+    repondre(false, "L'e-mail de confirmation n'a pas pu être envoyé. Merci de réessayer dans un instant.", $wantsJson, 500);
+}
+
+repondre(true, $messageEnvoye, $wantsJson, 200, 'envoye');
