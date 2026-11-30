@@ -93,6 +93,10 @@ if (form) {
     e.preventDefault();
 
     const data = new FormData(form);
+    if (window.grecaptcha && !data.get("g-recaptcha-response")) {
+      showMessage("Merci de cocher la case « Je ne suis pas un robot ».", true);
+      return;
+    }
 
     const button = form.querySelector('button[type="submit"]');
     if (button) button.disabled = true;
@@ -115,6 +119,7 @@ if (form) {
       showMessage("Connexion impossible. Merci de réessayer dans un instant.", true);
     } finally {
       if (button) button.disabled = false;
+      if (window.grecaptcha) window.grecaptcha.reset();
     }
   });
 }

@@ -2362,3 +2362,16 @@ a.btn-secondary {
     width: 100%;
   }
 }
+
+/* Formulaire : e-mail, reCAPTCHA, puis bouton (ordinateur et mobile) */
+.cta-banner-form .cta-submit {
+  align-self: flex-start;
+  width: auto;
+  padding: 12px 28px;
+}
+@media (max-width: 720px) {
+  .cta-banner-form .cta-submit {
+    align-self: stretch;
+    width: 100%;
+  }
+}

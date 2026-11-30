@@ -1,6 +1,6 @@
 <?php
 // Inscription à la liste d'attente Cloudnest, avec double confirmation :
-// 1. vérifie l'adresse et la protection anti-robots invisible (champ piège + délai) ;
+// 1. vérifie l'adresse, la protection invisible (champ piège + délai) et le reCAPTCHA ;
 // 2. enregistre l'adresse « en attente » dans inscriptions/inscriptions.csv (dossier protégé) ;
 // 3. envoie un e-mail avec un lien de confirmation (confirmation.php).
 
@@ -40,6 +40,31 @@ $piege = trim((string)($_POST['site_web'] ?? ''));
 $t0 = (int)($_POST['t0'] ?? 0);
 if ($piege !== '' || ($t0 > 0 && time() - $t0 < 2)) {
     repondre(true, "Merci ! Un e-mail de confirmation vient de vous être envoyé. Cliquez sur le lien qu’il contient pour valider votre inscription (pensez à regarder vos spams). ☁", $wantsJson, 200, 'envoye');
+}
+
+// Vérification reCAPTCHA à l'inscription (si la clé secrète est renseignée dans config.php).
+// Le lien de confirmation reçu par e-mail, lui, ne demande rien.
+$secret = $config['recaptcha_secret'];
+if ($secret !== '') {
+    $token = (string)($_POST['g-recaptcha-response'] ?? '');
+    if ($token === '') {
+        repondre(false, "Merci de cocher la case « Je ne suis pas un robot ».", $wantsJson, 422);
+    }
+    $context = stream_context_create(['http' => [
+        'method'  => 'POST',
+        'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+        'content' => http_build_query([
+            'secret'   => $secret,
+            'response' => $token,
+            'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+        ]),
+        'timeout' => 10,
+    ]]);
+    $raw = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $context);
+    $check = $raw ? json_decode($raw, true) : null;
+    if (empty($check['success'])) {
+        repondre(false, "La vérification anti-robot a échoué. Merci de réessayer.", $wantsJson, 422);
+    }
 }
 
 $messageEnvoye = "Merci ! Un e-mail de confirmation vient de vous être envoyé. Cliquez sur le lien qu’il contient pour valider votre inscription (pensez à regarder vos spams). ☁";
