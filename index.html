@@ -29,7 +29,6 @@
   <meta name="twitter:image" content="https://cloudnestbabycare.fr/img/preview.jpg">
 
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
 
@@ -436,16 +435,17 @@
           <div class="cta-inline">
             <label for="cta-email" class="sr-only">Votre e-mail</label>
             <input type="email" id="cta-email" name="email" placeholder="Votre email" autocomplete="email" required>
+            <button type="submit" class="btn-primary cta-submit">Je m’inscris</button>
           </div>
 
-          <div class="g-recaptcha" data-sitekey="6Lf0SbcsAAAAABJH89ySWjEFxZdP94rrv1Fwt-OW"></div>
+          <!-- Champ piège anti-robots : invisible pour les visiteurs -->
+          <div class="cta-piege" aria-hidden="true">
+            <label for="cta-site">Ne pas remplir</label>
+            <input type="text" id="cta-site" name="site_web" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="t0" id="cta-t0" value="">
 
-          <label class="cta-consent">
-            <input type="checkbox" name="consent" value="1" required>
-            <span>Je consens à recevoir des e-mails de la part de Cloudnest. Désinscription possible à tout moment.</span>
-          </label>
-
-          <button type="submit" class="btn-primary cta-submit">Je m’inscris</button>
+          <p class="cta-legal">En vous inscrivant, vous acceptez de recevoir les e-mails de Cloudnest (ouverture de la prévente, nouveautés). Un e-mail de confirmation vous sera envoyé. Désinscription possible à tout moment.</p>
 
           <p class="cta-message" id="cta-message" role="status" aria-live="polite"></p>
         </form>

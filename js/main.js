@@ -84,15 +84,15 @@ if (retour) {
   }
 }
 
+// Heure d'affichage du formulaire (un robot remplit tout en moins de 2 secondes)
+const t0 = document.getElementById("cta-t0");
+if (t0) t0.value = String(Math.floor(Date.now() / 1000));
+
 if (form) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     const data = new FormData(form);
-    if (window.grecaptcha && !data.get("g-recaptcha-response")) {
-      showMessage("Merci de cocher la case « Je ne suis pas un robot ».", true);
-      return;
-    }
 
     const button = form.querySelector('button[type="submit"]');
     if (button) button.disabled = true;
@@ -115,7 +115,6 @@ if (form) {
       showMessage("Connexion impossible. Merci de réessayer dans un instant.", true);
     } finally {
       if (button) button.disabled = false;
-      if (window.grecaptcha) window.grecaptcha.reset();
     }
   });
 }

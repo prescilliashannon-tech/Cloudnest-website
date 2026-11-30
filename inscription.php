@@ -1,6 +1,6 @@
 <?php
 // Inscription à la liste d'attente Cloudnest, avec double confirmation :
-// 1. vérifie le reCAPTCHA et le consentement ;
+// 1. vérifie l'adresse et la protection anti-robots invisible (champ piège + délai) ;
 // 2. enregistre l'adresse « en attente » dans inscriptions/inscriptions.csv (dossier protégé) ;
 // 3. envoie un e-mail avec un lien de confirmation (confirmation.php).
 
@@ -29,37 +29,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 
 $email = trim((string)($_POST['email'] ?? ''));
-$consent = ($_POST['consent'] ?? '') === '1';
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) {
     repondre(false, "Merci d'indiquer une adresse e-mail valide.", $wantsJson, 422);
 }
-if (!$consent) {
-    repondre(false, "Merci de cocher la case de consentement.", $wantsJson, 422);
-}
 
-// Vérification reCAPTCHA (si la clé secrète est renseignée dans config.php)
-$secret = $config['recaptcha_secret'];
-if ($secret !== '') {
-    $token = (string)($_POST['g-recaptcha-response'] ?? '');
-    if ($token === '') {
-        repondre(false, "Merci de cocher la case « Je ne suis pas un robot ».", $wantsJson, 422);
-    }
-    $context = stream_context_create(['http' => [
-        'method'  => 'POST',
-        'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
-        'content' => http_build_query([
-            'secret'   => $secret,
-            'response' => $token,
-            'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
-        ]),
-        'timeout' => 10,
-    ]]);
-    $raw = @file_get_contents('https://www.google.com/recaptcha/api/siteverify', false, $context);
-    $check = $raw ? json_decode($raw, true) : null;
-    if (empty($check['success'])) {
-        repondre(false, "La vérification anti-robot a échoué. Merci de réessayer.", $wantsJson, 422);
-    }
+// Protection anti-robots invisible : champ piège rempli, ou formulaire envoyé en moins de 2 secondes.
+// On fait comme si tout allait bien, sans rien enregistrer ni envoyer.
+$piege = trim((string)($_POST['site_web'] ?? ''));
+$t0 = (int)($_POST['t0'] ?? 0);
+if ($piege !== '' || ($t0 > 0 && time() - $t0 < 2)) {
+    repondre(true, "Merci ! Un e-mail de confirmation vient de vous être envoyé. Cliquez sur le lien qu’il contient pour valider votre inscription (pensez à regarder vos spams). ☁", $wantsJson, 200, 'envoye');
 }
 
 $messageEnvoye = "Merci ! Un e-mail de confirmation vient de vous être envoyé. Cliquez sur le lien qu’il contient pour valider votre inscription (pensez à regarder vos spams). ☁";
@@ -90,7 +70,7 @@ if ($index === null) {
     $lignes[] = [
         'date_inscription'  => $maintenant,
         'email'             => $email,
-        'consentement'      => 'oui',
+        'consentement'      => 'oui (formulaire + confirmation e-mail)',
         'statut'            => 'en attente',
         'date_confirmation' => '',
         'jeton'             => $jeton,
