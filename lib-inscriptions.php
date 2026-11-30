@@ -18,6 +18,10 @@ function cloudnest_config(): array
         'notify_email'     => '',
         'site_url'         => 'https://cloudnestbabycare.fr',
         'from_email'       => 'contact@cloudnestbabycare.fr',
+        'smtp_host'        => 'smtp.hostinger.com',
+        'smtp_port'        => 465,
+        'smtp_user'        => '',
+        'smtp_password'    => '',
     ], is_array($config) ? $config : []);
 }
 
@@ -111,14 +115,108 @@ function envoyer_email_confirmation(array $config, string $email, string $jeton)
         . '<p style="font-size:12px;color:#9a8b80;margin-top:16px">Cloudnest · Soins bébé bio, fabriqués en France</p>'
         . '</td></tr></table></body></html>';
 
+    return envoyer_email($config, $email, $sujet, $html);
+}
+
+// Journal d'erreurs, dans le dossier protégé inscriptions/ (jamais l'adresse complète ni le mot de passe).
+function journal_erreur(string $message): void
+{
+    @file_put_contents(__DIR__ . '/inscriptions/erreurs.log', date('Y-m-d H:i:s') . ' ' . $message . "\n", FILE_APPEND | LOCK_EX);
+}
+
+// Envoie un e-mail HTML : par SMTP si le mot de passe est renseigné dans config.php, sinon avec mail().
+function envoyer_email(array $config, string $to, string $sujetEncode, string $html): bool
+{
     $from = $config['from_email'];
-    $entetes = implode("\r\n", [
+    $entetes = [
         'MIME-Version: 1.0',
         'Content-Type: text/html; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
+        'Content-Transfer-Encoding: base64',
         'From: Cloudnest <' . $from . '>',
         'Reply-To: ' . $from,
-    ]);
+    ];
+    $corps = chunk_split(base64_encode($html));
 
-    return @mail($email, $sujet, $html, $entetes, '-f' . $from);
+    if ($config['smtp_password'] !== '') {
+        return envoyer_smtp($config, $to, $sujetEncode, $entetes, $corps);
+    }
+
+    $ok = @mail($to, $sujetEncode, $corps, implode("\r\n", $entetes), '-f' . $from);
+    if (!$ok) {
+        journal_erreur('mail() a échoué (aucun mot de passe SMTP dans config.php)');
+    }
+    return $ok;
+}
+
+function envoyer_smtp(array $config, string $to, string $sujetEncode, array $entetes, string $corps): bool
+{
+    $host = $config['smtp_host'];
+    $port = (int)$config['smtp_port'];
+    $user = $config['smtp_user'] !== '' ? $config['smtp_user'] : $config['from_email'];
+    $from = $config['from_email'];
+
+    $prefixe = $port === 465 ? 'ssl://' : 'tcp://';
+    $sock = @stream_socket_client($prefixe . $host . ':' . $port, $errno, $errstr, 15);
+    if (!$sock) {
+        journal_erreur("SMTP : connexion impossible à $host:$port ($errstr)");
+        return false;
+    }
+    stream_set_timeout($sock, 15);
+
+    $lire = function () use ($sock): string {
+        $reponse = '';
+        while (($ligne = fgets($sock, 515)) !== false) {
+            $reponse .= $ligne;
+            if (strlen($ligne) < 4 || $ligne[3] === ' ') {
+                break;
+            }
+        }
+        return $reponse;
+    };
+    $commande = function (string $cmd, array $codes, string $etape) use ($sock, $lire): bool {
+        if ($cmd !== '') {
+            fwrite($sock, $cmd . "\r\n");
+        }
+        $rep = $lire();
+        if (!in_array((int)substr($rep, 0, 3), $codes, true)) {
+            journal_erreur("SMTP : étape $etape refusée (" . trim(substr($rep, 0, 120)) . ')');
+            return false;
+        }
+        return true;
+    };
+
+    $hote = parse_url($config['site_url'], PHP_URL_HOST) ?: 'localhost';
+    $ok = $commande('', [220], 'accueil')
+        && $commande('EHLO ' . $hote, [250], 'EHLO');
+
+    if ($ok && $port === 587) {
+        $ok = $commande('STARTTLS', [220], 'STARTTLS')
+            && @stream_socket_enable_crypto($sock, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)
+            && $commande('EHLO ' . $hote, [250], 'EHLO TLS');
+    }
+
+    $ok = $ok
+        && $commande('AUTH LOGIN', [334], 'AUTH')
+        && $commande(base64_encode($user), [334], 'identifiant')
+        && $commande(base64_encode($config['smtp_password']), [235], 'mot de passe')
+        && $commande('MAIL FROM:<' . $from . '>', [250], 'expéditeur')
+        && $commande('RCPT TO:<' . $to . '>', [250, 251], 'destinataire')
+        && $commande('DATA', [354], 'DATA');
+
+    if ($ok) {
+        $message = implode("\r\n", array_merge([
+            'Date: ' . date('r'),
+            'To: <' . $to . '>',
+            'Subject: ' . $sujetEncode,
+            'Message-ID: <' . bin2hex(random_bytes(8)) . '@' . $hote . '>',
+        ], $entetes)) . "\r\n\r\n" . $corps;
+        // Échappe les lignes commençant par un point (règle SMTP)
+        $message = preg_replace('/^\./m', '..', $message);
+        fwrite($sock, $message . "\r\n.\r\n");
+        $ok = $commande('', [250], 'envoi');
+    }
+
+    fwrite($sock, "QUIT\r\n");
+    fclose($sock);
+    return $ok;
 }

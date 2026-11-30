@@ -13,4 +13,11 @@ return [
 
     // Adresse d'envoi des e-mails de confirmation (à créer dans hPanel > E-mails).
     'from_email' => 'contact@cloudnestbabycare.fr',
+
+    // Envoi des e-mails par la boîte Hostinger (recommandé, sinon ils finissent souvent en spam).
+    // Mot de passe de la boîte contact@ : à coller UNIQUEMENT ici, sur le serveur.
+    'smtp_host' => 'smtp.hostinger.com',
+    'smtp_port' => 465,
+    'smtp_user' => 'contact@cloudnestbabycare.fr',
+    'smtp_password' => '',
 ];

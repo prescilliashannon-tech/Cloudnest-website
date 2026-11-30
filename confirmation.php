@@ -58,8 +58,8 @@ inscriptions_fermer($fh);
 // Notification facultative à la fondatrice
 $notify = $config['notify_email'];
 if ($notify !== '') {
-    @mail($notify, 'Nouvelle inscription confirmée Cloudnest', 'Inscription confirmée à la liste d’attente : ' . $ligne['email'],
-        'Content-Type: text/plain; charset=UTF-8');
+    envoyer_email($config, $notify, '=?UTF-8?B?' . base64_encode('Nouvelle inscription confirmée Cloudnest') . '?=',
+        '<p>Inscription confirmée à la liste d’attente&nbsp;: ' . htmlspecialchars($ligne['email'], ENT_QUOTES, 'UTF-8') . '</p>');
 }
 
 retour('confirmee');
