@@ -2375,3 +2375,36 @@ a.btn-secondary {
     width: 100%;
   }
 }
+
+/* Coffret Routine nuage mis en avant : visuel + badge */
+.coffret-visuel {
+  position: relative;
+}
+.coffret-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #b49c8f;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(90, 64, 30, 0.18);
+}
+.coffret--vedette {
+  background: linear-gradient(120deg, #fff6e2, #fdf9f1 55%, #eef5f9);
+  border: 1px solid #f0dcc8;
+  box-shadow: 0 18px 44px rgba(180, 156, 143, 0.22);
+}
+.coffret--vedette .coffret-img {
+  background: #fff;
+}
+@media (max-width: 720px) {
+  .coffret-visuel {
+    max-width: 320px;
+    margin-top: 10px;
+  }
+}
