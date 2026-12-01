@@ -1,6 +1,6 @@
 <?php
 // Inscription à la liste d'attente Cloudnest, avec double confirmation :
-// 1. vérifie l'adresse, la protection invisible (champ piège + délai) et le reCAPTCHA ;
+// 1. vérifie l'adresse, la case de consentement, la protection invisible et le reCAPTCHA ;
 // 2. enregistre l'adresse « en attente » dans inscriptions/inscriptions.csv (dossier protégé) ;
 // 3. envoie un e-mail avec un lien de confirmation (confirmation.php).
 
@@ -32,6 +32,9 @@ $email = trim((string)($_POST['email'] ?? ''));
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) {
     repondre(false, "Merci d'indiquer une adresse e-mail valide.", $wantsJson, 422);
+}
+if (($_POST['consent'] ?? '') !== '1') {
+    repondre(false, "Merci de cocher la case pour accepter de recevoir nos e-mails.", $wantsJson, 422);
 }
 
 // Protection anti-robots invisible : champ piège rempli, ou formulaire envoyé en moins de 2 secondes.
@@ -95,7 +98,7 @@ if ($index === null) {
     $lignes[] = [
         'date_inscription'  => $maintenant,
         'email'             => $email,
-        'consentement'      => 'oui (formulaire + confirmation e-mail)',
+        'consentement'      => 'oui (case cochée + confirmation e-mail)',
         'statut'            => 'en attente',
         'date_confirmation' => '',
         'jeton'             => $jeton,
