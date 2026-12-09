@@ -1,3 +1,7 @@
 # Inscriptions à la liste d'attente (données personnelles : ne jamais publier)
 inscriptions/*.csv
 .DS_Store
+
+# Fichiers de travail (aperçu Claude, zip pour Hostinger)
+apercu-preview.html
+public_html_corrige.zip
