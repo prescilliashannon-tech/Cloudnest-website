@@ -50,6 +50,11 @@
         <a href="#cta" class="nav-cta">Précommander</a>
       </div>
 
+      <button type="button" class="nav-panier" id="panier-ouvrir" aria-label="Voir le panier" aria-controls="panier">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11.2a1.5 1.5 0 0 1-1.5 1.3h-7a1.5 1.5 0 0 1-1.5-1.3L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="nav-panier-compte" id="panier-compte" hidden>0</span>
+      </button>
+
       <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
@@ -141,6 +146,7 @@
               <li>Sur peau mouillée, puis rincer</li>
             </ul>
             <div class="gamme-price"><strong>15,90&nbsp;€</strong></div>
+            <a href="#duos" class="gamme-duo">En duo&nbsp;: <strong>28,60&nbsp;€</strong> les deux <s>31,80&nbsp;€</s></a>
             <a href="#cta" class="btn-primary"><span>☁</span> Je la réserve</a>
           </div>
         </article>
@@ -161,6 +167,7 @@
               <li>Sur tout le corps, matin et soir</li>
             </ul>
             <div class="gamme-price"><strong>16,90&nbsp;€</strong></div>
+            <a href="#duos" class="gamme-duo">En duo&nbsp;: <strong>30,40&nbsp;€</strong> les deux <s>33,80&nbsp;€</s></a>
             <a href="#cta" class="btn-primary"><span>☁</span> Je le réserve</a>
           </div>
         </article>
@@ -239,6 +246,63 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ============ DUOS ============ -->
+    <section class="section" id="duos">
+      <div class="section-header section-header--center">
+        <div class="section-kicker">Les duos</div>
+        <h2 class="section-title">Par deux, c’est plus doux.</h2>
+        <p class="section-subtitle">Vos essentiels en double, pour ne jamais tomber à court. La remise est déjà incluse dans le prix.</p>
+      </div>
+
+      <div class="duos">
+        <article class="duo" id="duo-huile">
+          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><img src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-corps">
+            <div class="duo-kicker">Le bain</div>
+            <h3 class="duo-nom">Duo huiles lavantes</h3>
+            <div class="duo-format">2 × 400&nbsp;ml</div>
+            <div class="duo-prix"><strong>28,60&nbsp;€</strong> <s>31,80&nbsp;€</s></div>
+            <div class="duo-eco">Économisez 3,20&nbsp;€</div>
+            <button type="button" class="duo-ajout" data-duo="huile">Ajouter le duo au panier</button>
+          </div>
+        </article>
+        <article class="duo" id="duo-lait">
+          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><img src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-corps">
+            <div class="duo-kicker">Le câlin hydratant</div>
+            <h3 class="duo-nom">Duo laits nuageux</h3>
+            <div class="duo-format">2 × 400&nbsp;ml</div>
+            <div class="duo-prix"><strong>30,40&nbsp;€</strong> <s>33,80&nbsp;€</s></div>
+            <div class="duo-eco">Économisez 3,40&nbsp;€</div>
+            <button type="button" class="duo-ajout" data-duo="lait">Ajouter le duo au panier</button>
+          </div>
+        </article>
+        <article class="duo" id="duo-lait-huile">
+          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><img src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-corps">
+            <div class="duo-kicker">Le bain et le câlin</div>
+            <h3 class="duo-nom">Duo huile lavante + lait nuageux</h3>
+            <div class="duo-format">400&nbsp;ml + 400&nbsp;ml</div>
+            <div class="duo-prix"><strong>29,50&nbsp;€</strong> <s>32,80&nbsp;€</s></div>
+            <div class="duo-eco">Économisez 3,30&nbsp;€</div>
+            <button type="button" class="duo-ajout" data-duo="lait-huile">Ajouter le duo au panier</button>
+          </div>
+        </article>
+        <article class="duo" id="duo-liniment">
+          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/liniment.webp" alt="" width="574" height="900" loading="lazy"><img src="img/produits/liniment.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-corps">
+            <div class="duo-kicker">Le change</div>
+            <h3 class="duo-nom">Duo liniments oléo-calcaires</h3>
+            <div class="duo-format">2 × 400&nbsp;ml</div>
+            <div class="duo-prix"><strong>17,90&nbsp;€</strong> <s>19,80&nbsp;€</s></div>
+            <div class="duo-eco">Économisez 1,90&nbsp;€</div>
+            <button type="button" class="duo-ajout" data-duo="liniment">Ajouter le duo au panier</button>
+          </div>
+        </article>
+      </div>
+      <p class="duos-note">Prix TTC, remise incluse, sans code. Offres non cumulables avec d’autres promotions. Livraison en point relais 4,90&nbsp;€, offerte dès 49&nbsp;€ d’achat.</p>
     </section>
 
     <!-- ============ ABONNEMENT ============ -->
@@ -434,6 +498,27 @@
     </div>
   </footer>
 </div>
+
+<div class="panier-voile" id="panier-voile" hidden></div>
+<aside class="panier" id="panier" aria-label="Votre panier" aria-hidden="true">
+  <div class="panier-tete">
+    <h2>Votre panier</h2>
+    <button type="button" class="panier-fermer" id="panier-fermer" aria-label="Fermer le panier">×</button>
+  </div>
+  <div class="panier-livraison" id="panier-livraison"></div>
+  <ul class="panier-lignes" id="panier-lignes"></ul>
+  <p class="panier-vide" id="panier-vide">Votre panier est vide pour l’instant.<br><a href="#duos">Découvrir les duos</a></p>
+  <div class="panier-pied" id="panier-pied">
+    <dl class="panier-totaux">
+      <div><dt>Sous-total</dt><dd id="panier-sous-total"></dd></div>
+      <div class="panier-eco"><dt>Remise duo</dt><dd id="panier-eco"></dd></div>
+      <div><dt>Livraison point relais</dt><dd id="panier-port"></dd></div>
+      <div class="panier-total"><dt>Total TTC</dt><dd id="panier-total"></dd></div>
+    </dl>
+    <a href="#cta" class="btn-primary panier-valider" id="panier-valider"><span>☁</span> Finaliser ma précommande</a>
+    <p class="panier-mention">Le paiement en ligne ouvrira avec la prévente&nbsp;: inscrivez-vous pour être prévenu·e en premier. Offres duo non cumulables avec d’autres promotions.</p>
+  </div>
+</aside>
 
 <script src="js/main.js"></script>
 </body>

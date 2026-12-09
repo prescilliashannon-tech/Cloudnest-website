@@ -2474,3 +2474,284 @@ a.btn-secondary {
 @media (max-width: 380px) {
   .hero-preuves { grid-template-columns: 1fr; }
 }
+
+/* =========================
+   20. Duos et panier (déc. 2026)
+   ========================= */
+.gamme-duo {
+  display: block;
+  margin: -6px 0 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.gamme-duo strong { color: #9c7c66; font-weight: 600; }
+.gamme-duo s { opacity: 0.6; margin-left: 2px; }
+.gamme-duo:hover { color: var(--text); }
+
+.duos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 8px;
+}
+.duo {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(124, 106, 95, 0.1);
+  border-radius: 26px;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.duo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(124, 106, 95, 0.1);
+}
+.duo-visuel {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 190px;
+  padding: 22px 12px 14px;
+  background: radial-gradient(circle at 50% 70%, #fff 0, #f6eee6 70%);
+}
+.duo-visuel img {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 8px 10px rgba(124, 106, 95, 0.14));
+}
+.duo-visuel img + img { margin-left: -18px; transform: translateY(4px); }
+.duo-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: #9c7c66;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.duo-corps {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+.duo-kicker {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  opacity: 0.8;
+}
+.duo-nom {
+  margin-top: 4px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+.duo-format { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.duo-prix {
+  margin-top: auto;
+  padding-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.duo-prix strong { font-size: 1.2rem; font-weight: 600; color: var(--text); }
+.duo-prix s { font-size: 0.85rem; color: var(--muted); opacity: 0.7; margin-left: 4px; }
+.duo-eco { font-size: 0.78rem; color: #9c7c66; margin-top: 1px; }
+.duo-ajout {
+  margin-top: 14px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #cdb9ad;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.duo-ajout:hover { background: #b49c8f; border-color: #b49c8f; color: #fff; }
+.duo-ajout.is-ajoute { background: #e9dfd7; border-color: #e9dfd7; color: var(--text); }
+.duos-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  opacity: 0.85;
+}
+@media (max-width: 1000px) {
+  .duos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .duos { grid-template-columns: 1fr; gap: 12px; }
+  .duo { flex-direction: row; }
+  .duo-visuel { width: 42%; height: auto; min-height: 170px; padding: 30px 6px 10px; flex-shrink: 0; align-items: center; }
+  .duo-visuel img { height: 130px; }
+  .duo-visuel img + img { margin-left: -14px; }
+  .duo-corps { padding: 14px 14px 14px 12px; }
+  .duo-nom { font-size: 1rem; }
+  .duo-ajout { padding: 8px 10px; font-size: 0.8rem; }
+}
+
+/* Bouton panier dans la barre de navigation */
+.nav-panier {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -6px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.nav-panier:hover { background: rgba(255, 255, 255, 0.7); color: var(--text); }
+.nav-panier svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.nav-panier-compte {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #b49c8f;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
+}
+.nav-panier-compte[hidden] { display: none; }
+.nav-links { margin-left: auto; }
+@media (max-width: 720px) {
+  .nav-panier { margin-left: auto; margin-right: -8px; }
+}
+
+/* Tiroir panier */
+.panier-voile {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(47, 39, 34, 0.22);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.panier-voile.is-visible { opacity: 1; }
+.panier {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100%);
+  padding: 22px 24px 20px;
+  background: var(--bg-soft);
+  box-shadow: -20px 0 50px rgba(47, 39, 34, 0.1);
+  transform: translateX(105%);
+  transition: transform 0.4s cubic-bezier(0.22, 0.8, 0.3, 1);
+  overflow-y: auto;
+}
+.panier.is-ouvert { transform: none; }
+.panier-tete { display: flex; align-items: center; justify-content: space-between; }
+.panier-tete h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+.panier-fermer {
+  width: 36px; height: 36px;
+  border: none; border-radius: 50%;
+  background: transparent;
+  font-size: 1.6rem; line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+.panier-fermer:hover { background: #fff; }
+.panier-livraison {
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.panier-livraison:empty { display: none; }
+.panier-barre {
+  height: 4px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: #ece2d9;
+  overflow: hidden;
+}
+.panier-barre span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e7d9d2, #b49c8f);
+  transition: width 0.4s ease;
+}
+.panier-lignes { list-style: none; margin-top: 8px; }
+.panier-ligne {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(124, 106, 95, 0.12);
+}
+.panier-ligne-visuel {
+  display: flex; justify-content: center; align-items: flex-end;
+  height: 64px;
+  border-radius: 14px;
+  background: #fff;
+  padding: 6px 4px 4px;
+}
+.panier-ligne-visuel img { height: 100%; width: auto; }
+.panier-ligne-visuel img + img { margin-left: -8px; }
+.panier-ligne-nom { font-size: 0.88rem; color: var(--text); line-height: 1.3; }
+.panier-ligne-badge { font-size: 0.7rem; color: #9c7c66; }
+.panier-qte {
+  display: inline-flex; align-items: center; gap: 2px;
+  margin-top: 6px;
+  border: 1px solid rgba(124, 106, 95, 0.2);
+  border-radius: 999px;
+}
+.panier-qte button {
+  width: 26px; height: 24px;
+  border: none; background: transparent;
+  color: var(--muted); font-size: 0.95rem; cursor: pointer;
+}
+.panier-qte span { min-width: 16px; text-align: center; font-size: 0.8rem; }
+.panier-ligne-prix { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.panier-ligne-prix s { display: block; font-size: 0.75rem; color: var(--muted); opacity: 0.7; }
+.panier-vide { margin: 30px 0; text-align: center; font-size: 0.9rem; color: var(--muted); }
+.panier-vide a { color: #9c7c66; text-decoration: underline; text-underline-offset: 3px; }
+.panier-pied { margin-top: auto; padding-top: 16px; }
+.panier-totaux { font-size: 0.86rem; color: var(--muted); }
+.panier-totaux div { display: flex; justify-content: space-between; padding: 3px 0; }
+.panier-totaux dd { font-variant-numeric: tabular-nums; color: var(--text); }
+.panier-eco dd { color: #9c7c66; }
+.panier-total { margin-top: 6px; padding-top: 10px !important; border-top: 1px solid rgba(124, 106, 95, 0.15); }
+.panier-total dt, .panier-total dd { font-size: 1.02rem; font-weight: 600; color: var(--text); }
+.panier-valider { width: 100%; justify-content: center; margin-top: 16px; }
+.panier-mention { margin-top: 10px; font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.45; }
+body.panier-actif { overflow: hidden; }

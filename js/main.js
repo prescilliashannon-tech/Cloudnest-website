@@ -187,3 +187,118 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
 
   update();
 });
+
+// ============ Panier (duos) ============
+// Le panier est gardé dans le navigateur (localStorage). Chaque duo indique
+// les unités qu'il retire du stock : utile le jour où le paiement sera branché.
+(function () {
+  const DUOS = {
+    "huile":      { nom: "Duo huiles lavantes", prix: 28.60, ancien: 31.80, imgs: ["huile-lavante", "huile-lavante"], unites: { "huile-lavante": 2 } },
+    "lait":       { nom: "Duo laits nuageux", prix: 30.40, ancien: 33.80, imgs: ["lait-hydratant", "lait-hydratant"], unites: { "lait-hydratant": 2 } },
+    "lait-huile": { nom: "Duo huile lavante + lait nuageux", prix: 29.50, ancien: 32.80, imgs: ["huile-lavante", "lait-hydratant"], unites: { "huile-lavante": 1, "lait-hydratant": 1 } },
+    "liniment":   { nom: "Duo liniments oléo-calcaires", prix: 17.90, ancien: 19.80, imgs: ["liniment", "liniment"], unites: { "liniment": 2 } }
+  };
+  const PORT = 4.90, SEUIL = 49;
+  const CLE = "cloudnest-panier";
+  const $ = id => document.getElementById(id);
+  const tiroir = $("panier"), voile = $("panier-voile");
+  if (!tiroir) return;
+
+  const euros = n => n.toFixed(2).replace(".", ",") + " €";
+  let panier = {};
+  try { panier = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { panier = {}; }
+  Object.keys(panier).forEach(k => { if (!DUOS[k] || !(panier[k] > 0)) delete panier[k]; });
+
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(panier)); } catch (e) {} }
+
+  function rendre() {
+    const lignes = $("panier-lignes");
+    lignes.innerHTML = "";
+    let total = 0, ancien = 0, nb = 0;
+    Object.keys(panier).forEach(k => {
+      const d = DUOS[k], q = panier[k];
+      total += d.prix * q; ancien += d.ancien * q; nb += q;
+      const li = document.createElement("li");
+      li.className = "panier-ligne";
+      li.innerHTML =
+        '<div class="panier-ligne-visuel">' + d.imgs.map(i => '<img src="img/produits/' + i + '.webp" alt="">').join("") + '</div>' +
+        '<div><div class="panier-ligne-nom">' + d.nom + '</div><div class="panier-ligne-badge">Duo −10 %</div>' +
+        '<div class="panier-qte"><button type="button" data-moins="' + k + '" aria-label="Retirer un ' + d.nom + '">−</button><span>' + q + '</span>' +
+        '<button type="button" data-plus="' + k + '" aria-label="Ajouter un ' + d.nom + '">+</button></div></div>' +
+        '<div class="panier-ligne-prix">' + euros(d.prix * q) + '<s>' + euros(d.ancien * q) + '</s></div>';
+      lignes.appendChild(li);
+    });
+
+    const vide = nb === 0;
+    $("panier-vide").hidden = !vide;
+    $("panier-pied").hidden = vide;
+    const port = vide || total >= SEUIL ? 0 : PORT;
+    $("panier-sous-total").textContent = euros(ancien);
+    $("panier-eco").textContent = "−" + euros(ancien - total);
+    $("panier-port").textContent = port ? euros(port) : "Offerte";
+    $("panier-total").textContent = euros(total + port);
+
+    const liv = $("panier-livraison");
+    if (vide) liv.innerHTML = "";
+    else if (total >= SEUIL) liv.innerHTML = "La livraison vous est offerte ☁";
+    else liv.innerHTML = "Plus que <strong>" + euros(SEUIL - total) + "</strong> pour la livraison offerte" +
+      '<div class="panier-barre"><span style="width:' + Math.round(total / SEUIL * 100) + '%"></span></div>';
+
+    const compte = $("panier-compte");
+    compte.textContent = nb;
+    compte.hidden = vide;
+  }
+
+  function ouvrir() {
+    voile.hidden = false;
+    requestAnimationFrame(() => { voile.classList.add("is-visible"); tiroir.classList.add("is-ouvert"); });
+    tiroir.setAttribute("aria-hidden", "false");
+    document.body.classList.add("panier-actif");
+    $("panier-fermer").focus();
+  }
+  function fermer() {
+    voile.classList.remove("is-visible");
+    tiroir.classList.remove("is-ouvert");
+    tiroir.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("panier-actif");
+    setTimeout(() => { voile.hidden = true; }, 350);
+  }
+
+  document.querySelectorAll(".duo-ajout").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.duo;
+      if (!DUOS[k]) return;
+      panier[k] = (panier[k] || 0) + 1;
+      sauver(); rendre();
+      btn.classList.add("is-ajoute");
+      btn.textContent = "Ajouté au panier ✓";
+      setTimeout(() => { btn.classList.remove("is-ajoute"); btn.textContent = "Ajouter le duo au panier"; }, 1800);
+      ouvrir();
+    });
+  });
+
+  $("panier-lignes").addEventListener("click", e => {
+    const plus = e.target.closest("[data-plus]"), moins = e.target.closest("[data-moins]");
+    if (plus) panier[plus.dataset.plus]++;
+    else if (moins) { const k = moins.dataset.moins; if (--panier[k] <= 0) delete panier[k]; }
+    else return;
+    sauver(); rendre();
+  });
+
+  $("panier-ouvrir").addEventListener("click", ouvrir);
+  $("panier-fermer").addEventListener("click", fermer);
+  voile.addEventListener("click", fermer);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && tiroir.classList.contains("is-ouvert")) fermer(); });
+  tiroir.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", fermer));
+
+  // Unités à retirer du stock pour la commande en cours (ex. { "huile-lavante": 3, "lait-hydratant": 1 })
+  window.cloudnestPanier = {
+    unites() {
+      const u = {};
+      Object.keys(panier).forEach(k => Object.entries(DUOS[k].unites).forEach(([p, n]) => { u[p] = (u[p] || 0) + n * panier[k]; }));
+      return u;
+    }
+  };
+
+  rendre();
+})();
