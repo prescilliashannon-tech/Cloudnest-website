@@ -2755,3 +2755,41 @@ a.btn-secondary {
 .panier-valider { width: 100%; justify-content: center; margin-top: 16px; }
 .panier-mention { margin-top: 10px; font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.45; }
 body.panier-actif { overflow: hidden; }
+
+/* =========================
+   21. Photos produits masquées (déc. 2026)
+   Pour les remettre : retirer la classe "images-masquees" de <html>
+   et remplacer data-masque-src par src dans index.html.
+   ========================= */
+img[data-masque-src] { visibility: hidden; }
+.images-masquees .hero-gamme,
+.images-masquees .gamme-visual,
+.images-masquees .coffret-visuel,
+.images-masquees .duo-visuel,
+.images-masquees .abo-visual,
+.images-masquees .panier-ligne-visuel {
+  position: relative;
+  background: radial-gradient(circle at 50% 55%, #fffdfa 0, #f4ebe2 75%);
+  border-radius: 24px;
+}
+.images-masquees .hero-gamme::after,
+.images-masquees .gamme-visual::after,
+.images-masquees .coffret-visuel::after,
+.images-masquees .duo-visuel::after,
+.images-masquees .abo-visual::after {
+  content: "☁\A Bientôt dévoilé";
+  white-space: pre;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #b49c8f;
+  pointer-events: none;
+}
+.images-masquees .panier-ligne-visuel { border-radius: 14px; }

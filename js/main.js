@@ -199,6 +199,8 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     "liniment":   { nom: "Duo liniments oléo-calcaires", prix: 17.90, ancien: 19.80, imgs: ["liniment", "liniment"], unites: { "liniment": 2 } }
   };
   const PORT = 4.90, SEUIL = 49;
+  // Photos produits masquées tant que <html> porte la classe "images-masquees"
+  const MASQUEES = document.documentElement.classList.contains("images-masquees");
   const CLE = "cloudnest-panier";
   const $ = id => document.getElementById(id);
   const tiroir = $("panier"), voile = $("panier-voile");
@@ -221,7 +223,7 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
       const li = document.createElement("li");
       li.className = "panier-ligne";
       li.innerHTML =
-        '<div class="panier-ligne-visuel">' + d.imgs.map(i => '<img src="img/produits/' + i + '.webp" alt="">').join("") + '</div>' +
+        '<div class="panier-ligne-visuel">' + (MASQUEES ? "" : d.imgs.map(i => '<img src="img/produits/' + i + '.webp" alt="">').join("")) + '</div>' +
         '<div><div class="panier-ligne-nom">' + d.nom + '</div><div class="panier-ligne-badge">Duo −10 %</div>' +
         '<div class="panier-qte"><button type="button" data-moins="' + k + '" aria-label="Retirer un ' + d.nom + '">−</button><span>' + q + '</span>' +
         '<button type="button" data-plus="' + k + '" aria-label="Ajouter un ' + d.nom + '">+</button></div></div>' +

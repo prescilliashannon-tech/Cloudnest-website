@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="images-masquees">
 <head>
   <meta charset="UTF-8">
   <title>Cloudnest – Soins bébé bio dès la naissance</title>
@@ -18,7 +18,7 @@
 
   <meta property="og:title" content="Cloudnest – Offrez un nuage à sa peau toute neuve">
   <meta property="og:description" content="4 soins bébé bio, d'une douceur infinie, pour les croûtes de lait, le bain, les peaux sèches et les petites rougeurs. Dès la naissance.">
-  <meta property="og:image" content="https://cloudnestbabycare.fr/img/preview.jpg">
+  <!-- image masquée : <meta property="og:image" content="https://cloudnestbabycare.fr/img/preview.jpg"> -->
   <meta property="og:url" content="https://cloudnestbabycare.fr">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cloudnest – Soins bébé bio dès la naissance">
   <meta name="twitter:description" content="4 soins bio d'une douceur infinie pour la peau toute neuve de bébé.">
-  <meta name="twitter:image" content="https://cloudnestbabycare.fr/img/preview.jpg">
+  <!-- image masquée : <meta name="twitter:image" content="https://cloudnestbabycare.fr/img/preview.jpg"> -->
 
   <link rel="stylesheet" href="css/style.css">
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -100,10 +100,10 @@
             <div class="hero-card-badge"><img src="img/nuage-nav.png" alt="" class="badge-cloud" width="310" height="210"> Dès la naissance</div>
           </div>
           <div class="hero-gamme" aria-label="Les quatre soins Cloudnest">
-            <img src="img/produits/huile-lavante.webp" alt="Huile lavante apaisante Cloudnest 400 ml" class="hg hg-huile" width="547" height="900">
-            <img src="img/produits/lait-hydratant.webp" alt="Lait nuageux hydratant Cloudnest 400 ml" class="hg hg-lait" width="574" height="900">
-            <img src="img/produits/soin-croutes.webp" alt="Soin anti-croûtes de lait Cloudnest 40 ml" class="hg hg-soin" width="527" height="900">
-            <img src="img/produits/baume-apaisant.webp" alt="Baume apaisant et réparateur Cloudnest 80 ml" class="hg hg-baume" width="891" height="900">
+            <img data-masque-src="img/produits/huile-lavante.webp" alt="Huile lavante apaisante Cloudnest 400 ml" class="hg hg-huile" width="547" height="900">
+            <img data-masque-src="img/produits/lait-hydratant.webp" alt="Lait nuageux hydratant Cloudnest 400 ml" class="hg hg-lait" width="574" height="900">
+            <img data-masque-src="img/produits/soin-croutes.webp" alt="Soin anti-croûtes de lait Cloudnest 40 ml" class="hg hg-soin" width="527" height="900">
+            <img data-masque-src="img/produits/baume-apaisant.webp" alt="Baume apaisant et réparateur Cloudnest 80 ml" class="hg hg-baume" width="891" height="900">
           </div>
           <div class="hero-card-footer">
             <div>
@@ -132,7 +132,7 @@
         <button type="button" class="carousel-btn carousel-btn--prev" aria-label="Soin précédent">‹</button>
         <div class="gamme-track" tabindex="0" aria-label="Les quatre soins Cloudnest, faites défiler">
         <article class="gamme-card gamme-card--huile" id="huile-lavante">
-          <div class="gamme-visual"><img src="img/produits/huile-lavante.webp" alt="Huile lavante apaisante Cloudnest, flacon pompe 400 ml" width="547" height="900" loading="lazy"></div>
+          <div class="gamme-visual"><img data-masque-src="img/produits/huile-lavante.webp" alt="Huile lavante apaisante Cloudnest, flacon pompe 400 ml" width="547" height="900" loading="lazy"></div>
           <div class="gamme-body">
             <div class="gamme-meta">Le bain · 400&nbsp;ml<span class="gamme-nat">99&nbsp;% d’origine naturelle</span></div>
             <h3 class="gamme-name">Huile lavante apaisante</h3>
@@ -152,7 +152,7 @@
         </article>
 
         <article class="gamme-card gamme-card--lait" id="lait-hydratant">
-          <div class="gamme-visual"><img src="img/produits/lait-hydratant.webp" alt="Lait nuageux hydratant Cloudnest, flacon pompe 400 ml" width="574" height="900" loading="lazy"></div>
+          <div class="gamme-visual"><img data-masque-src="img/produits/lait-hydratant.webp" alt="Lait nuageux hydratant Cloudnest, flacon pompe 400 ml" width="574" height="900" loading="lazy"></div>
           <div class="gamme-body">
             <div class="gamme-meta">Le câlin hydratant · 400&nbsp;ml<span class="gamme-nat">99&nbsp;% d’origine naturelle</span></div>
             <h3 class="gamme-name">Lait nuageux hydratant</h3>
@@ -173,7 +173,7 @@
         </article>
 
         <article class="gamme-card gamme-card--soin" id="soin-croutes">
-          <div class="gamme-visual"><img src="img/produits/soin-croutes.webp" alt="Soin anti-croûtes de lait Cloudnest, flacon pipette 40 ml" width="527" height="900" loading="lazy"></div>
+          <div class="gamme-visual"><img data-masque-src="img/produits/soin-croutes.webp" alt="Soin anti-croûtes de lait Cloudnest, flacon pipette 40 ml" width="527" height="900" loading="lazy"></div>
           <div class="gamme-body">
             <div class="gamme-meta">Le cuir chevelu · 40&nbsp;ml<span class="gamme-nat">100&nbsp;% d’origine naturelle</span></div>
             <h3 class="gamme-name">Soin anti-croûtes de lait</h3>
@@ -193,7 +193,7 @@
         </article>
 
         <article class="gamme-card gamme-card--baume" id="baume-apaisant">
-          <div class="gamme-visual"><img src="img/produits/baume-apaisant.webp" alt="Baume apaisant et réparateur Cloudnest, pot 80 ml" width="891" height="900" loading="lazy"></div>
+          <div class="gamme-visual"><img data-masque-src="img/produits/baume-apaisant.webp" alt="Baume apaisant et réparateur Cloudnest, pot 80 ml" width="891" height="900" loading="lazy"></div>
           <div class="gamme-body">
             <div class="gamme-meta">Le petit pot réconfort · 80&nbsp;ml<span class="gamme-nat">99&nbsp;% d’origine naturelle</span></div>
             <h3 class="gamme-name">Baume apaisant et réparateur</h3>
@@ -218,7 +218,7 @@
       <div class="coffrets">
       <div class="coffret coffret--decouverte coffret--vedette" id="coffret-routine-nuage">
         <div class="coffret-visuel">
-          <img src="img/coffret-routine-nuage.webp" alt="Coffret Routine nuage Cloudnest : huile lavante 400 ml, lait nuageux 400 ml, soin anti-croûtes 40 ml et baume 80 ml" class="coffret-img" width="1100" height="1005" loading="lazy">
+          <img data-masque-src="img/coffret-routine-nuage.webp" alt="Coffret Routine nuage Cloudnest : huile lavante 400 ml, lait nuageux 400 ml, soin anti-croûtes 40 ml et baume 80 ml" class="coffret-img" width="1100" height="1005" loading="lazy">
         </div>
         <div class="coffret-text">
           <div class="section-kicker">Le coffret Routine nuage</div>
@@ -233,7 +233,7 @@
       </div>
 
         <div class="coffret coffret--decouverte" id="coffret-decouverte">
-          <img src="img/coffret-decouverte-voyage.webp" alt="Coffret découverte et voyage Cloudnest : lait nuageux 100 ml, huile lavante 100 ml, soin anti-croûtes 40 ml et baume 80 ml dans une boîte nuage" class="coffret-img" width="1100" height="1005" loading="lazy">
+          <div class="coffret-visuel"><img data-masque-src="img/coffret-decouverte-voyage.webp" alt="Coffret découverte et voyage Cloudnest : lait nuageux 100 ml, huile lavante 100 ml, soin anti-croûtes 40 ml et baume 80 ml dans une boîte nuage" class="coffret-img" width="1100" height="1005" loading="lazy"></div>
           <div class="coffret-text">
             <div class="section-kicker">Le coffret découverte &amp; voyage</div>
             <h3>Toute la routine nuage, en format voyage.</h3>
@@ -258,7 +258,7 @@
 
       <div class="duos">
         <article class="duo" id="duo-huile">
-          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><img src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-visuel" aria-hidden="true"><img data-masque-src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><img data-masque-src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
           <div class="duo-corps">
             <div class="duo-kicker">Le bain</div>
             <h3 class="duo-nom">Duo huiles lavantes</h3>
@@ -269,7 +269,7 @@
           </div>
         </article>
         <article class="duo" id="duo-lait">
-          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><img src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-visuel" aria-hidden="true"><img data-masque-src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><img data-masque-src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
           <div class="duo-corps">
             <div class="duo-kicker">Le câlin hydratant</div>
             <h3 class="duo-nom">Duo laits nuageux</h3>
@@ -280,7 +280,7 @@
           </div>
         </article>
         <article class="duo" id="duo-lait-huile">
-          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><img src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-visuel" aria-hidden="true"><img data-masque-src="img/produits/huile-lavante.webp" alt="" width="547" height="900" loading="lazy"><img data-masque-src="img/produits/lait-hydratant.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
           <div class="duo-corps">
             <div class="duo-kicker">Le bain et le câlin</div>
             <h3 class="duo-nom">Duo huile lavante + lait nuageux</h3>
@@ -291,7 +291,7 @@
           </div>
         </article>
         <article class="duo" id="duo-liniment">
-          <div class="duo-visuel" aria-hidden="true"><img src="img/produits/liniment.webp" alt="" width="574" height="900" loading="lazy"><img src="img/produits/liniment.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
+          <div class="duo-visuel" aria-hidden="true"><img data-masque-src="img/produits/liniment.webp" alt="" width="574" height="900" loading="lazy"><img data-masque-src="img/produits/liniment.webp" alt="" width="574" height="900" loading="lazy"><span class="duo-badge">Duo −10&nbsp;%</span></div>
           <div class="duo-corps">
             <div class="duo-kicker">Le change</div>
             <h3 class="duo-nom">Duo liniments oléo-calcaires</h3>
@@ -309,8 +309,8 @@
     <section class="section" id="abonnement">
       <div class="abo">
         <div class="abo-visual" aria-hidden="true">
-          <img src="img/produits/huile-lavante.webp" alt="" class="abo-img abo-img--huile" width="547" height="900" loading="lazy">
-          <img src="img/produits/lait-hydratant.webp" alt="" class="abo-img abo-img--lait" width="574" height="900" loading="lazy">
+          <img data-masque-src="img/produits/huile-lavante.webp" alt="" class="abo-img abo-img--huile" width="547" height="900" loading="lazy">
+          <img data-masque-src="img/produits/lait-hydratant.webp" alt="" class="abo-img abo-img--lait" width="574" height="900" loading="lazy">
           <div class="abo-badge">Bientôt disponible</div>
         </div>
 
